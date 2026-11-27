@@ -1,0 +1,70 @@
+<section class="hero">
+    <div class="hero-conteudo">
+        <p class="hero-etiqueta">Início / brechó online</p>
+        <h1>2000 &amp;<br>poucos.</h1>
+        <a class="hero-cta" href="#produtos">O que usar para o seu bolso?</a>
+    </div>
+
+    <div class="hero-visual" aria-label="Coleção em destaque">
+        <div class="hero-foto">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Modelo usando peças da coleção">
+        </div>
+        <span class="hero-selo">Peças para<br>não ser igual.</span>
+        <span class="hero-estrela" aria-hidden="true">✦</span>
+    </div>
+</section>
+
+<section class="catalogo" id="produtos">
+    <div class="catalogo-titulo">
+        <h2>Garimpos deste universo</h2>
+        <p>Procuramos peças de segunda mão com história.</p>
+    </div>
+
+    <div class="filtros" aria-label="Filtros">
+        <a class="filtro ativo" href="/produtos">Todos</a>
+        {{#each categorias}}
+            <a class="filtro {{#if (eq this.id_categoria ../categoriaSelecionada)}}ativo{{/if}}" href="/produtos?categoria={{this.id_categoria}}">
+                {{this.nome}}
+            </a>
+        {{/each}}
+    </div>
+
+    <div class="grade-produtos">
+        {{#each produtos}}
+            <article class="cartao-produto">
+                <a class="produto-imagem" href="/produtos/{{this.id_pro}}" aria-label="Ver {{this.nome}}">
+                    {{#if (eq @index 0)}}
+                        <img src="https://images.unsplash.com/photo-1582418702059-97ebafb35d09?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="{{this.nome}}">
+                    {{else}}{{#if (eq @index 1)}}
+                        <img src="https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="{{this.nome}}">
+                    {{else}}{{#if (eq @index 2)}}
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="{{this.nome}}">
+                    {{else}}{{#if (eq @index 3)}}
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="{{this.nome}}">
+                    {{else}}
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="{{this.nome}}">
+                    {{/if}}{{/if}}{{/if}}{{/if}}
+                    <span class="produto-favorito" aria-hidden="true">♡</span>
+                    <span class="produto-novo">Brechó</span>
+                </a>
+
+                <div class="produto-info">
+                    <div class="produto-badges">
+                        {{#if this.tamanho}}<span>{{this.tamanho}}</span>{{/if}}
+                        {{#if this.estado}}<span>{{this.estado}}</span>{{/if}}
+                    </div>
+                    <a href="/produtos/{{this.id_pro}}"><h3>{{this.nome}}</h3></a>
+                    <p class="produto-categoria">{{#if this.categoria.nome}}{{this.categoria.nome}}{{else}}{{this.descricao}}{{/if}}</p>
+                    <p class="produto-preco">R$ {{formatarPreco this.preco}}</p>
+                </div>
+            </article>
+        {{else}}
+            <p class="vazio">Nenhum produto cadastrado ainda.</p>
+        {{/each}}
+    </div>
+
+    <div class="catalogo-rodape">
+        <span>Agora é escolher, comprar, vestir, viver.</span>
+        <a href="/produtos">Ver mais <span aria-hidden="true">↗</span></a>
+    </div>
+</section>

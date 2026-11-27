@@ -1,0 +1,15 @@
+
+<header class="topo">
+    <a href="/" class="logo">
+        Brechó <span>Online</span>
+    </a>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="/produtos">Produtos</a>
+    </nav>
+
+    {{#if usuario}}
+        <span>Olá, {{usuario.nome}}!</span>
+    {{/if}}
+</header>

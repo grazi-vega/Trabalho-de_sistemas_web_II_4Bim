@@ -1,0 +1,21 @@
+{
+  "name": "h_g_c",
+  "version": "1.0.0",
+  "description": "Brechó Online - ETECAMP",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^5.3.0",
+    "express-handlebars": "^9.0.4",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.24.6",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
