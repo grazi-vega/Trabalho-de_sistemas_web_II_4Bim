@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const pedidos = require('../controllers/pedido_controller');
+const { exigirLogin, exigirCliente, exigirAdm } = require('../middlewares/auth');
+
+router.get('/carrinho', pedidos.verCarrinho);
+router.post('/carrinho/adicionar/:id', pedidos.adicionarCarrinho);
+router.post('/carrinho/remover/:id', pedidos.removerCarrinho);
+router.post('/carrinho/finalizar', exigirCliente, pedidos.finalizarCompra);
+
+router.get('/pedidos', exigirLogin, pedidos.listarPedidos);
+router.post('/pedidos/:id/atualizar', exigirAdm, pedidos.atualizarEnvioEStatus);
+
+module.exports = router;

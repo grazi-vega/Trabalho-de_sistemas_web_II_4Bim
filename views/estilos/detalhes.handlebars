@@ -1,0 +1,89 @@
+<!-- CAMINHO DE NAVEGAÇÃO -->
+<section class="caminho-pagina">
+    <a href="/">INÍCIO</a>
+    <span>/</span>
+    <span>{{estilo}}</span>
+</section>
+
+<!-- BANNER DO ESTILO -->
+<section class="banner-estilo estilo-{{slug}}">
+    <div class="banner-estilo-conteudo">
+        <span>EXPLORE SEU UNIVERSO</span>
+
+        <h1 class="anton">{{estilo}}</h1>
+
+        <p>{{descricao}}</p>
+    </div>
+
+    <div class="banner-estilo-imagem">
+        <img src="{{imagemEstilo}}" alt="Moda {{estilo}}">
+    </div>
+</section>
+
+<!-- LISTAGEM DE PRODUTOS -->
+<section class="secao-produtos">
+    <div class="titulo-secao">
+        <span>GARIMPOS SELECIONADOS</span>
+        <h2>PEÇAS DO UNIVERSO {{estilo}}</h2>
+        <p>Encontre sua próxima peça favorita.</p>
+    </div>
+
+    <div class="grade-produtos">
+        {{#each produtos}}
+        <article class="cartao-produto">
+
+            <div class="produto-imagem">
+                {{#if this.imagem}}
+                <img src="{{this.imagem}}" alt="{{this.nome}}">
+                {{else}}
+                <div class="imagem-indisponivel">
+                    Imagem indisponível
+                </div>
+                {{/if}}
+
+                <span class="selo-produto">PEÇA ÚNICA</span>
+
+                <button type="button" 
+                class="icone-favorito"
+                aria-label="Adicionar aos favoritos" 
+                aria-pressed="false">
+                    ♡
+                </button>
+            </div>
+
+            <div class="produto-informacoes">
+                <span class="produto-categoria">
+                    {{this.categoria.nome}}
+                </span>
+
+                <h3>{{this.nome}}</h3>
+
+                <p>{{this.descricao}}</p>
+
+                <span class="produto-tamanho">
+                    Tamanho: {{this.tamanho}}
+                </span>
+
+                <div class="produto-rodape">
+                    <strong>R$ {{this.preco}}</strong>
+
+                    <a href="/produtos/{{this.id_pro}}">
+                        VER PEÇA →
+                    </a>
+                </div>
+            </div>
+
+        </article>
+        {{else}}
+        <p class="vazio">
+            Ainda não temos peças disponíveis neste estilo.
+        </p>
+        {{/each}}
+    </div>
+</section>
+
+<!-- FRASE FINAL -->
+<section class="frase-estilo">
+    <h2 class="anton">SEU ESTILO, SUAS REGRAS.</h2>
+    <p>Vista sua personalidade. Não uma tendência.</p>
+</section>

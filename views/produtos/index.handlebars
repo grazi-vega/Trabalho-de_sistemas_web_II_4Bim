@@ -1,0 +1,208 @@
+<!-- BANNER PRINCIPAL -->
+<section class="banner-principal">
+
+    <div class="banner-layout">
+
+        <div class="banner-conteudo">
+
+            <span>BRECHÓ INDEPENDENTE</span>
+
+            <h1 class="anton">A PEÇA TEM HISTÓRIA</h1>
+            <h1 class="anton">MAS NÃO PERGUNTAMOS</h1>
+
+            <p class="cursiva">
+                Seu estilo não cabe numa etiqueta.
+            </p>
+
+            <p class="banner-descricao">
+                Peças de segunda mão. Personalidade de sobra.
+                <br>
+                Garimpos únicos para vestir quem você é.
+            </p>
+
+        </div>
+
+        <div class="banner-imagens">
+
+            <div class="banner-foto banner-foto-1">
+                <img src="img/produtos_img/gotico.png" alt="Garimpo de roupas e acessórios">
+            </div>
+
+            <div class="banner-foto banner-foto-2">
+                <img src="img/produtos_img/gotico.png" alt="Look de brechó">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="faixaamarela">
+        <p>
+            RECIRCULAR É REVOLUCIONÁRIO
+            ✦ SEU PRÓXIMO FAVORITO JÁ EXISTE
+            ✦ RECIRCULAR É REVOLUCIONÁRIO
+            ✦ SEU PRÓXIMO FAVORITO JÁ EXISTE
+        </p>
+    </div>
+
+</section>
+
+
+<!-- CATEGORIAS -->
+
+<section class="secao-categorias">
+
+    <div class="cabecalho-categorias">
+
+        <h2>QUAL É O SEU UNIVERSO?</h2>
+
+        <span>
+            uma moda para cada versão sua ↘
+        </span>
+
+    </div>
+
+    <div class="grade-categorias">
+
+        {{#each estilos}}
+
+        <a href="/estilo/{{this.slug}}" class="cartao-categoria" style="--cor-categoria: {{this.cor}}">
+
+            <div class="categoria-conteudo">
+
+                <h3>{{this.nome}}</h3>
+
+                <p>{{this.descricao}}</p>
+
+                <span>Explorar ↗</span>
+
+            </div>
+
+            <div class="categoria-imagem">
+
+                <img src="{{this.imagem}}" alt="{{this.nome}}">
+
+            </div>
+
+        </a>
+
+        {{/each}}
+
+    </div>
+
+</section>
+
+
+
+<!-- PRODUTOS -->
+<section class="secao-produtos" id="produtos">
+
+    <div class="titulo-secao">
+        <span>PEÇAS ESPECIAIS</span>
+        <h2>{{titulo}}</h2>
+        <p>Descubra peças que merecem uma nova história.</p>
+    </div>
+
+    <div class="grade-produtos">
+
+        {{#each produtos}}
+
+        <article class="cartao-produto">
+
+            <div class="produto-imagem">
+
+                {{#if this.imagem}}
+
+                <img src="{{this.imagem}}" alt="{{this.nome}}">
+
+                {{else}}
+
+                <div class="imagem-indisponivel">
+                    Imagem indisponível
+                </div>
+
+                {{/if}}
+
+                <span class="selo-produto">PEÇA ÚNICA</span>
+
+                <button type="button" 
+                class="icone-favorito" 
+                aria-label="Adicionar aos favoritos" 
+                aria-pressed="false">
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="produto-informacoes">
+
+                <span class="produto-categoria">
+                    {{this.categoria.nome}}
+                </span>
+
+                <h3>{{this.nome}}</h3>
+
+                <p>{{this.descricao}}</p>
+
+                <span class="produto-tamanho">
+                    Tamanho: {{this.tamanho}}
+                </span>
+
+                <div class="produto-rodape">
+
+                    <strong>
+                        R$ {{this.preco}}
+                    </strong>
+
+                    <a href="/produtos/{{this.id_pro}}">
+                        VER PEÇA →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {{else}}
+
+        <p class="vazio">
+            Nenhum produto encontrado.
+        </p>
+
+        {{/each}}
+
+    </div>
+
+</section>
+
+
+
+{{!-- <div class="cabecalho-pagina">
+    <h1>{{titulo}}</h1>
+    <p>Encontre peças especiais para renovar seu guarda-roupa!</p>
+</div>
+
+<div class="grade-produtos">
+    {{#each produtos}}
+    <div class="cartao-produto">
+        <h2>{{this.nome}}</h2>
+
+        <p>{{this.descricao}}</p>
+
+        <p><strong>Categoria:</strong> {{this.categoria.nome}}</p>
+
+        <p><strong>Tamanho:</strong> {{this.tamanho}}</p>
+
+        <p><strong>Estado:</strong> {{this.estado}}</p>
+
+        <p><strong>Preço:</strong> R$ {{this.preco}}</p>
+
+        <p><strong>Disponíveis:</strong> {{this.quantidade}}</p>
+    </div>
+    {{else}}
+    <p class="vazio">Nenhum produto cadastrado ainda.</p>
+    {{/each}}
+</div>
+
+{{> rodape}} --}}

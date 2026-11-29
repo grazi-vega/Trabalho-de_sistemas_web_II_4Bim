@@ -1,0 +1,77 @@
+<header class="cabecalho">
+    {{!-- faixa promocional --}}
+    <div class="faixapromo">
+        <p>ROUPA COM HISTÓRIA, ESTILO SEM CULPRA
+            ✦ NOVOS GARIMPOS TODA QUINTA
+            ✦ ENVIO PARA TODO BRASIL
+        </p>
+    </div>
+
+    {{!-- principal cabecalho --}}
+    <div class="cabecalho-principal">
+        {{!-- logo --}}
+        <a href="/produtos" class="logo anton">
+            retalho
+        </a>
+
+        <span class="descricao-logo">
+            BRECHÓ ONLINE
+        </span>
+
+
+        {{!-- pesquisa --}}
+        <form action="/produtos" method="GET" class="barra-pesquisa">
+            <button type="submit">🔎</button>
+
+            <input type="text" name="busca" placeholder="Procure sua próxima história" value="{{busca}}">
+
+        </form>
+
+        {{!-- ações do usuário --}}
+        <div class="acoes-usuario">
+            {{#if usuario}}
+
+            <span>Olá, {{usuario.nome}}!</span>
+
+            <form action="/sair" method="post">
+                <button type="submit">sair</button>
+            </form>
+
+            {{else}}
+            <a href="/login">Entrar</a>
+
+            {{/if}}
+
+            <a href="#">❤ Favoritos</a>
+            <a href="/sacola">Sacola</a>
+        </div>
+    </div>
+
+    {{!-- navegação --}}
+    <a href="/produtos" class="todos-garimpos">
+        TODOS OS GARIMPOS
+    </a>
+
+    <div class="categorias-navegacao">
+        <div class="categorias-navegacao">
+
+            <div class="menu-estilos">
+                <a href="#">ESTILOS</a>
+
+                <div class="submenu-estilos">
+                    <a href="/estilo/gotico">Gótico</a>
+                    <a href="/estilo/y2k">Y2K</a>
+                    <a href="/estilo/vintage">Vintage</a>
+                </div>
+            </div>
+            <span>-</span>
+            <a href="/produtos?tipo=roupas">ROUPAS</a>
+            <span>-</span>
+            <a href="/produtos?tipo=acessorios">ACESSÓRIOS</a>
+
+        </div>
+
+    </div>
+    </nav>
+
+</header>
