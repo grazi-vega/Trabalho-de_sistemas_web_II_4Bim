@@ -43,12 +43,20 @@
 
                 <span class="selo-produto">PEÇA ÚNICA</span>
 
-                <button type="button" 
-                class="icone-favorito"
+
+                <button type="button" class="icone-favorito" 
+                data-id="{{this.id_pro}}" 
+                data-nome="{{this.nome}}"
+                data-descricao="{{this.descricao}}" 
+                data-preco="{{this.preco}}" 
+                data-tamanho="{{this.tamanho}}"
+                data-categoria="{{this.categoria.nome}}" 
+                data-imagem="{{this.imagem}}"
                 aria-label="Adicionar aos favoritos" 
                 aria-pressed="false">
                     ♡
                 </button>
+
             </div>
 
             <div class="produto-informacoes">

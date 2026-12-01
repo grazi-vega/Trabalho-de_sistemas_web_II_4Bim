@@ -1,0 +1,44 @@
+<section class="auth-layout">
+    <div class="auth-mural">
+        <h1>UMA NOVA<br>HISTÓRIA<br>COMEÇA AQUI</h1>
+        <span class="auth-estrela" aria-hidden="true">✦</span>
+
+        <figure class="auth-colagem">
+            <img src="/img/categorias/vintage.png" alt="Look vintage garimpado no Retalho">
+            <figcaption>Encontre roupas de qualidade</figcaption>
+        </figure>
+
+        <p class="auth-bilhete">Peças únicas,<br>novas histórias</p>
+        <span class="auth-assinatura">GARIMPAR · REUSAR · REINVENTAR</span>
+    </div>
+
+    <section class="auth-painel auth-painel-cadastro" aria-labelledby="auth-titulo">
+        <div class="auth-intro">
+            <span class="auth-saudacao">SEU PRÓXIMO GARIMPO</span>
+            <h2 id="auth-titulo">Crie sua conta.</h2>
+            <p>Faça parte de uma moda com mais história.</p>
+        </div>
+
+        {{#if erro}}
+        <p class="auth-erro" role="alert">{{erro}}</p>
+        {{/if}}
+
+        <form action="/cadastro" method="POST" class="auth-form">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?"
+                autocomplete="name" required>
+
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="voce@exemplo.com"
+                autocomplete="email" required>
+
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" placeholder="Crie uma senha"
+                autocomplete="new-password" required>
+
+            <button type="submit">Criar minha conta ↗</button>
+        </form>
+
+        <p class="auth-troca">Já tem uma conta? <a href="/login">Entrar</a></p>
+    </section>
+</section>

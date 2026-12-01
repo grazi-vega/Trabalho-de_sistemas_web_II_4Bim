@@ -7,8 +7,8 @@ router.get('/carrinho', pedidos.verCarrinho);
 router.post('/carrinho/adicionar/:id', pedidos.adicionarCarrinho);
 router.post('/carrinho/remover/:id', pedidos.removerCarrinho);
 router.post('/carrinho/finalizar', exigirCliente, pedidos.finalizarCompra);
-
+router.get('/checkout', exigirCliente, pedidos.telaCheckout);
 router.get('/pedidos', exigirLogin, pedidos.listarPedidos);
+router.get('/pedidos/:id', exigirLogin, pedidos.detalhesPedido);
 router.post('/pedidos/:id/atualizar', exigirAdm, pedidos.atualizarEnvioEStatus);
-
 module.exports = router;

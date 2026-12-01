@@ -5,6 +5,7 @@ const { exigirAdm } = require('../middlewares/auth');
 
 router.get('/', produtos.listar);
 router.get('/novo', exigirAdm, produtos.telaNovo);
+router.get('/favoritos', produtos.telaFavoritos);
 router.post('/', exigirAdm, produtos.criar);
 router.get('/:id', produtos.detalhe);
 router.get('/:id/editar', exigirAdm, produtos.telaEditar);

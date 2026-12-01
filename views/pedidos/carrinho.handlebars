@@ -1,0 +1,101 @@
+<section class="pagina-sacola">
+    <!-- LADO ESQUERDO: LISTA DE ITENS -->
+    <div class="sacola-esquerda">
+        <h1 class="anton titulo-sacola">
+            SEUS PRÓXIMOS<br>
+            <span class="destaque-verde">FAVORITOS.</span>
+        </h1>
+
+        <p class="subtitulo-sacola">{{qtdCarrinho}} peças esperando por você.</p>
+
+        <a href="/produtos" class="link-voltar">← Continuar garimpando</a>
+
+        <div class="lista-itens-sacola">
+            {{#each carrinho}}
+            <article class="item-sacola">
+                <div class="item-sacola-img">
+                    {{#if this.imagem}}
+                    <img src="{{this.imagem}}" alt="{{this.nome}}">
+                    {{else}}
+                    <div class="imagem-indisponivel">Sem foto</div>
+                    {{/if}}
+                </div>
+
+                <div class="item-sacola-info">
+                    <div class="item-sacola-topo">
+                        <h3>{{this.nome}}</h3>
+                        <strong class="item-sacola-preco">R$ {{formatarPreco this.preco}}</strong>
+                    </div>
+
+                    <p class="item-sacola-meta">
+                        {{#if this.estilo}}{{this.estilo}} / {{/if}}Tamanho {{this.tamanho}}{{#if this.estado}} / {{this.estado}}{{/if}}
+                    </p>
+                    <p class="item-sacola-qtd">Quantidade: {{this.quantidade}} · Peça única</p>
+
+                    <form action="/carrinho/remover/{{this.id_pro}}" method="POST">
+                        <button type="submit" class="btn-remover-item">Remover</button>
+                    </form>
+                </div>
+            </article>
+            {{else}}
+            <div class="sacola-vazia">
+                <p>Sua sacola está vazia no momento.</p>
+                <a href="/produtos" class="btn-preto-seta" style="margin-top: 15px; display: inline-block;">Explorar garimpos ↗</a>
+            </div>
+            {{/each}}
+        </div>
+
+        <p class="frase-cursiva-sacola">mais uma vida para essas peças ♡</p>
+    </div>
+
+    <!-- LADO DIREITO: RESUMO DO PEDIDO -->
+    {{#if carrinho.length}}
+    <aside class="sacola-direita">
+        <div class="card-resumo">
+            <h2 class="anton">SEU GARIMPO</h2>
+
+            <div class="linha-resumo">
+                <span>Subtotal ({{qtdCarrinho}} peças)</span>
+                <strong>R$ {{formatarPreco total}}</strong>
+            </div>
+
+            <div class="bloco-input-resumo">
+                <label for="cep">CEP DE ENTREGA</label>
+                <div class="grupo-input-btn">
+                    <input type="text" id="cep" placeholder="01310-100" value="01310-100">
+                    <button type="button" class="btn-preto-pequeno" onclick="calcularFrete()">Calcular</button>
+                </div>
+            </div>
+
+            <div class="linha-resumo frete-info">
+                <div>
+                    <span>Entrega padrão</span>
+                    <small>5 a 8 dias úteis após o envio</small>
+                </div>
+                <strong>R$ 18,90</strong>
+            </div>
+
+            <div class="bloco-input-resumo">
+                <label for="cupom">TEM UM CUPOM?</label>
+                <div class="grupo-input-btn">
+                    <input type="text" id="cupom" placeholder="Digite aqui">
+                    <button type="button" class="btn-cinza-pequeno">Aplicar</button>
+                </div>
+            </div>
+
+            <hr class="divisor-resumo">
+
+            <div class="linha-total-resumo">
+                <span>Total</span>
+                <strong id="valor-total-sacola">R$ {{formatarPreco totalComFrete}}</strong>
+            </div>
+
+            <a href="/checkout" class="btn-preto-seta">Finalizar compra ↗</a>
+
+            <p class="texto-seguro">Pagamento seguro · Pix ou cartão</p>
+        </div>
+
+        <a href="#" class="ajuda-whatsapp">Precisa de ajuda? Fale pelo WhatsApp ↗</a>
+    </aside>
+    {{/if}}
+</section>

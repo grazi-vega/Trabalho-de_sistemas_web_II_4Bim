@@ -103,6 +103,8 @@ CREATE TABLE produtos (
     quantidade INT NOT NULL,
     estado VARCHAR(20) NOT NULL,
     nome VARCHAR(150) NOT NULL,
+    imagem VARCHAR(255) NULL,
+    estilo VARCHAR(30) NULL,
 
     FOREIGN KEY (id_categoria)
     REFERENCES categoria(id_categoria),

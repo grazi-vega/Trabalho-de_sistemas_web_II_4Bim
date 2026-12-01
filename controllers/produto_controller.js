@@ -43,21 +43,21 @@ exports.listar = async (req, res) => {
                 nome: 'Gótico',
                 slug: 'gotico',
                 descricao: 'O lado obscuro do seu estilo',
-                imagem: '/img/categorias/gotico.jpg',
+                imagem: '/img/categorias/gotico.png',
                 cor: '#29242F'
             },
             {
                 nome: 'Y2K',
                 slug: 'y2k',
                 descricao: 'Direto dos anos 2000.',
-                imagem: '/img/categorias/y2k.jpg',
+                imagem: '/img/categorias/y2k.png',
                 cor: '#F1B6D2'
             },
             {
                 nome: 'Vintage',
                 slug: 'vintage',
                 descricao: 'O tempo só fez melhorar.',
-                imagem: '/img/categorias/vintage.jpg',
+                imagem: '/img/categorias/vintage.png',
                 cor: '#D5A64F'
             }
         ];
@@ -254,6 +254,11 @@ exports.listarPorEstilo = async (req, res) => {
         console.error(erro);
         res.status(500).send('Erro ao carregar os produtos do estilo.');
     }
+};
+exports.telaFavoritos = (req, res) => {
+    res.render('produtos/favoritos', {
+        titulo: 'Meus Favoritos'
+    });
 };
 
 

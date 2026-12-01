@@ -1,0 +1,154 @@
+<section class="pagina-checkout">
+    <!-- LADO ESQUERDO: FORMULÁRIO DE DADOS E PAGAMENTO -->
+    <div class="checkout-esquerda">
+        <h1 class="anton titulo-sacola">
+            ÚLTIMA PARADA<br>
+            <span class="destaque-verde">ANTES DO SEU LOOK.</span>
+        </h1>
+
+        <!-- ETAPAS -->
+        <div class="etapas-checkout">
+            <span>01 Sacola</span>
+            <span class="linha-etapa"></span>
+            <strong class="etapa-ativa">02 Entrega e pagamento</strong>
+            <span class="linha-etapa"></span>
+            <span>03 Confirmação</span>
+        </div>
+
+        <form action="/carrinho/finalizar" method="POST" id="form-checkout">
+            <!-- 1. SEUS DADOS -->
+            <div class="bloco-checkout">
+                <h2>1. Seus dados</h2>
+                <div class="grid-form-2">
+                    <div class="campo-checkout">
+                        <label>NOME COMPLETO</label>
+                        <input type="text" name="nome" value="{{usuario.nome}}" placeholder="Marina Oliveira" required>
+                    </div>
+                    <div class="campo-checkout">
+                        <label>E-MAIL</label>
+                        <input type="email" name="email" value="{{usuario.email}}" placeholder="marina@exemplo.com" required>
+                    </div>
+                    <div class="campo-checkout">
+                        <label>CPF</label>
+                        <input type="text" name="cpf" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="campo-checkout">
+                        <label>CELULAR</label>
+                        <input type="text" name="celular" placeholder="(11) 99999-0000" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. ENDEREÇO -->
+            <div class="bloco-checkout">
+                <h2>2. Onde seu garimpo vai morar?</h2>
+                <div class="campo-checkout" style="max-width: 420px;">
+                    <label>ENDEREÇO</label>
+                    {{#if enderecoPrincipal}}
+                    <input type="text" name="endereco" value="{{enderecoPrincipal.rua}}, {{enderecoPrincipal.numero}} - {{enderecoPrincipal.cidade}}/{{enderecoPrincipal.estado}}" required>
+                    {{else}}
+                    <input type="text" name="endereco" placeholder="SP..." required>
+                    {{/if}}
+                </div>
+            </div>
+
+            <!-- 3. PAGAMENTO -->
+            <div class="bloco-checkout">
+                <h2>3. Como prefere pagar?</h2>
+                <div class="opcoes-pagamento">
+                    <label class="opcao-pag ativa" id="lbl-pix">
+                        <input type="radio" name="metodo_pagamento" value="pix" checked onclick="selecionarPagamento('pix')">
+                        <span class="radio-visual"></span>
+                        <strong>Pix</strong>
+                        <small>Aprovação rápida</small>
+                    </label>
+
+                    <label class="opcao-pag" id="lbl-cartao">
+                        <input type="radio" name="metodo_pagamento" value="cartao" onclick="selecionarPagamento('cartao')">
+                        <span class="radio-visual"></span>
+                        <strong>Cartão de crédito</strong>
+                    </label>
+                </div>
+                <p class="aviso-pagamento" id="texto-aviso-pag">Ao finalizar, você receberá as instruções de pagamento por Pix.</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- LADO DIREITO: RESUMO FLUTUANTE -->
+    <aside class="checkout-direita">
+        <div class="card-quase-seu">
+            <h2 class="anton">QUASE SEU!</h2>
+            <span class="sub-quase-seu">{{qtdCarrinho}} PEÇAS ÚNICAS / 1 NOVA HISTÓRIA</span>
+
+            <div class="lista-mini-itens">
+                {{#each carrinho}}
+                <div class="mini-item">
+                    {{#if this.imagem}}
+                    <img src="{{this.imagem}}" alt="{{this.nome}}">
+                    {{else}}
+                    <div class="mini-sem-foto"></div>
+                    {{/if}}
+                    <div>
+                        <h4>{{this.nome}}</h4>
+                        <small>Tam. {{this.tamanho}} · Qtd. {{this.quantidade}}</small>
+                        <strong>R$ {{formatarPreco this.preco}}</strong>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+
+            <hr class="divisor-resumo">
+
+            <div class="linha-resumo">
+                <span>Subtotal</span>
+                <strong>R$ {{formatarPreco total}}</strong>
+            </div>
+            <div class="linha-resumo frete-info">
+                <div>
+                    <span>Entrega padrão</span>
+                    <small>5 a 8 dias úteis após o envio</small>
+                </div>
+                <strong>R$ 18,90</strong>
+            </div>
+
+            <hr class="divisor-resumo">
+
+            <div class="linha-total-resumo">
+                <span>Total</span>
+                <strong>R$ {{formatarPreco totalComFrete}}</strong>
+            </div>
+
+            <button type="submit" form="form-checkout" class="btn-preto-seta" id="btn-finalizar-checkout">
+                Finalizar pedido com Pix ↗
+            </button>
+
+            <p class="termos-checkout">
+                Ao finalizar, você concorda com nossos Termos de uso e Política de privacidade.
+            </p>
+            <p class="protegido-checkout">Seus dados e seu garimpo protegidos.</p>
+        </div>
+
+        <a href="#" class="ajuda-whatsapp">Dúvidas na compra? Fale pelo WhatsApp ↗</a>
+    </aside>
+</section>
+
+<script>
+    function selecionarPagamento(tipo) {
+        const lblPix = document.getElementById('lbl-pix');
+        const lblCartao = document.getElementById('lbl-cartao');
+        const btn = document.getElementById('btn-finalizar-checkout');
+        const aviso = document.getElementById('texto-aviso-pag');
+
+        if (tipo === 'pix') {
+            lblPix.classList.add('ativa');
+            lblCartao.classList.remove('ativa');
+            btn.textContent = 'Finalizar pedido com Pix ↗';
+            aviso.textContent = 'Ao finalizar, você receberá as instruções de pagamento por Pix.';
+        } else {
+            lblCartao.classList.add('ativa');
+            lblPix.classList.remove('ativa');
+            btn.textContent = 'Finalizar pedido com Cartão ↗';
+            aviso.textContent = 'Pagamento seguro em até 3x sem juros no cartão.';
+        }
+    }
+</script>

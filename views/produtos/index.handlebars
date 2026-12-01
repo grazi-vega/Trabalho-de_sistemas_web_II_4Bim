@@ -25,11 +25,11 @@
         <div class="banner-imagens">
 
             <div class="banner-foto banner-foto-1">
-                <img src="img/produtos_img/gotico.png" alt="Garimpo de roupas e acessórios">
+                <img src="/img/produtos_img/gotico.png" alt="Garimpo de roupas e acessórios">
             </div>
 
             <div class="banner-foto banner-foto-2">
-                <img src="img/produtos_img/gotico.png" alt="Look de brechó">
+                <img src="/img/produtos_img/y2k.png" alt="Look de brechó">
             </div>
 
         </div>
@@ -46,7 +46,6 @@
     </div>
 
 </section>
-
 
 <!-- CATEGORIAS -->
 
@@ -92,8 +91,6 @@
 
 </section>
 
-
-
 <!-- PRODUTOS -->
 <section class="secao-produtos" id="produtos">
 
@@ -125,10 +122,17 @@
 
                 <span class="selo-produto">PEÇA ÚNICA</span>
 
-                <button type="button" 
-                class="icone-favorito" 
-                aria-label="Adicionar aos favoritos" 
-                aria-pressed="false">
+                <button type="button"
+                    class="icone-favorito"
+                    data-id="{{this.id_pro}}"
+                    data-nome="{{this.nome}}"
+                    data-descricao="{{this.descricao}}"
+                    data-preco="{{this.preco}}"
+                    data-tamanho="{{this.tamanho}}"
+                    data-categoria="{{this.categoria.nome}}"
+                    data-imagem="{{this.imagem}}"
+                    aria-label="Adicionar aos favoritos"
+                    aria-pressed="false">
                     ♡
                 </button>
 
@@ -175,34 +179,3 @@
     </div>
 
 </section>
-
-
-
-{{!-- <div class="cabecalho-pagina">
-    <h1>{{titulo}}</h1>
-    <p>Encontre peças especiais para renovar seu guarda-roupa!</p>
-</div>
-
-<div class="grade-produtos">
-    {{#each produtos}}
-    <div class="cartao-produto">
-        <h2>{{this.nome}}</h2>
-
-        <p>{{this.descricao}}</p>
-
-        <p><strong>Categoria:</strong> {{this.categoria.nome}}</p>
-
-        <p><strong>Tamanho:</strong> {{this.tamanho}}</p>
-
-        <p><strong>Estado:</strong> {{this.estado}}</p>
-
-        <p><strong>Preço:</strong> R$ {{this.preco}}</p>
-
-        <p><strong>Disponíveis:</strong> {{this.quantidade}}</p>
-    </div>
-    {{else}}
-    <p class="vazio">Nenhum produto cadastrado ainda.</p>
-    {{/each}}
-</div>
-
-{{> rodape}} --}}

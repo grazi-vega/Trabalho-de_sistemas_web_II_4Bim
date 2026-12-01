@@ -1,0 +1,42 @@
+<section class="auth-layout">
+    <div class="auth-mural">
+        <h1>BEM-VINDA AO<br>SEU PRÓXIMO<br>ACHADO</h1>
+        <span class="auth-estrela" aria-hidden="true">✦</span>
+
+        <figure class="auth-colagem">
+            <img src="/img/categorias/vintage.png" alt="Look vintage garimpado no Retalho">
+            <figcaption>Encontre roupas de qualidade</figcaption>
+        </figure>
+
+        <p class="auth-bilhete">Não somos a Shein,<br>somos melhores</p>
+        <span class="auth-assinatura">GARIMPAR · REUSAR · REINVENTAR</span>
+    </div>
+
+    <section class="auth-painel" aria-labelledby="auth-titulo">
+        <div class="auth-intro">
+            <span class="auth-saudacao">JÁ É DE CASA?</span>
+            <h2 id="auth-titulo">Que bom te ver<br>por aqui.</h2>
+            <p>Entre para salvar seus favoritos e continuar o garimpo.</p>
+        </div>
+
+        {{#if erro}}
+        <p class="auth-erro" role="alert">{{erro}}</p>
+        {{/if}}
+
+        <div class="auth-divisor"><span>ENTRE COM SEU E-MAIL</span></div>
+
+        <form action="/login" method="POST" class="auth-form">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="voce@exemplo.com"
+                autocomplete="email" required>
+
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" placeholder="Sua senha"
+                autocomplete="current-password" required>
+
+            <button type="submit">Entrar e garimpar ↗</button>
+        </form>
+
+        <p class="auth-troca">Ainda não tem uma conta? <a href="/cadastro">Criar minha conta</a></p>
+    </section>
+</section>

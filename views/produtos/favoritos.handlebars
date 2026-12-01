@@ -1,0 +1,33 @@
+<section class="pagina-favoritos">
+    <div class="cabecalho-favoritos">
+        <div>
+            <span class="etiqueta-topo">SUA CURADORIA PESSOAL</span>
+            <h1 class="anton titulo-favoritos">
+                PEÇAS QUE<br>
+                <span class="destaque-verde">BATERAM MAIS FORTE.</span>
+            </h1>
+            <p class="subtitulo-favoritos" id="contador-pagina-favoritos">
+                0 peças salvas na sua lista.
+            </p>
+        </div>
+
+        <a href="/produtos" class="link-voltar">← Voltar para todos os garimpos</a>
+    </div>
+
+    <!-- GRADE ONDE O JS VAI RENDERIZAR OS CARDS DAS ROUPAS FAVORITADAS -->
+    <div class="grade-produtos" id="grade-favoritos"></div>
+
+    <!-- ESTADO VAZIO (APARECE QUANDO O CONTADOR FOR 0) -->
+    <div class="favoritos-vazio" id="favoritos-vazio" style="display: none;">
+        <h2 class="anton">SUA LISTA ESTÁ VAZIA.</h2>
+        <p>Clique no coração ♡ nos cards do catálogo para salvar seus achados favoritos aqui.</p>
+        <a href="/produtos" class="btn-preto-seta" style="display: inline-block; width: auto; margin-top: 20px;">
+            Explorar garimpos ↗
+        </a>
+    </div>
+</section>
+
+<section class="frase-estilo">
+    <h2 class="anton">GARIMPO BOM NÃO ESPERA.</h2>
+    <p>Peças únicas têm apenas uma unidade disponível.</p>
+</section>

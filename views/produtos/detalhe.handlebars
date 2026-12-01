@@ -1,0 +1,102 @@
+<nav class="caminho-pagina detalhe-caminho" aria-label="Caminho de navegação">
+    <a href="/produtos">Início</a>
+    <span aria-hidden="true">/</span>
+    <a href="/produtos">{{produto.categoria.nome}}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{produto.nome}}</span>
+</nav>
+
+<div class="detalhe-produto">
+    <section class="detalhe-galeria" aria-label="Fotos do produto">
+        <div class="detalhe-foto">
+            {{#if produto.imagem}}
+            <img src="{{produto.imagem}}" alt="{{produto.nome}}">
+            {{else}}
+            <div class="imagem-indisponivel">Imagem indisponível</div>
+            {{/if}}
+            <span class="detalhe-fita" aria-hidden="true"></span>
+            <span class="detalhe-selo">GARIMPO ORIGINAL</span>
+        </div>
+
+        <div class="detalhe-miniaturas">
+            <div class="detalhe-miniatura">
+                {{#if produto.imagem}}
+                <img src="{{produto.imagem}}" alt="">
+                {{else}}
+                <span aria-hidden="true">◇</span>
+                {{/if}}
+            </div>
+            <span>01 / 01</span>
+        </div>
+
+        <a class="detalhe-whatsapp"
+            href="https://wa.me/?text=Ol%C3%A1%2C%20tenho%20d%C3%BAvidas%20sobre%20uma%20pe%C3%A7a%20do%20Retalho."
+            target="_blank" rel="noopener noreferrer">
+            Dúvidas sobre a peça? <strong>Pergunte pelo WhatsApp ↗</strong>
+        </a>
+    </section>
+
+    <section class="detalhe-informacoes" aria-labelledby="detalhe-titulo">
+        <div class="detalhe-identificacao">
+            <span>{{produto.estilo}} / PEÇA DE SEGUNDA MÃO</span>
+            <h1 id="detalhe-titulo" class="anton">{{produto.nome}}</h1>
+        </div>
+
+        <div class="detalhe-preco">
+            <strong>R$ {{formatarPreco produto.preco}}</strong>
+            <span>Frete calculado na sacola</span>
+        </div>
+
+        <div class="detalhe-tamanho">
+            <span class="detalhe-rotulo">TAMANHO</span>
+            <div class="detalhe-tamanho-linha">
+                <span class="detalhe-tamanho-valor">{{produto.tamanho}}</span>
+                <a href="#detalhe-descricao">Ver detalhes da peça ↗</a>
+            </div>
+            <p>Condição: {{produto.estado}}</p>
+        </div>
+
+        {{#if produto.quantidade}}
+        <form action="/carrinho/adicionar/{{produto.id_pro}}" method="POST" class="detalhe-form-sacola">
+            <button type="submit">Adicionar à sacola ↗</button>
+        </form>
+        {{else}}
+        <p class="detalhe-esgotado" role="status">Esta peça já encontrou uma nova história.</p>
+        {{/if}}
+
+        <button type="button"
+            class="detalhe-favorito icone-favorito"
+            data-id="{{produto.id_pro}}"
+            data-nome="{{produto.nome}}"
+            data-descricao="{{produto.descricao}}"
+            data-preco="{{produto.preco}}"
+            data-tamanho="{{produto.tamanho}}"
+            data-categoria="{{produto.categoria.nome}}"
+            data-imagem="{{produto.imagem}}"
+            aria-label="Adicionar aos favoritos"
+            aria-pressed="false">
+            <span data-favorito-icone aria-hidden="true">♡</span> Salvar nos favoritos
+        </button>
+
+        <section class="detalhe-descricao" id="detalhe-descricao">
+            <h2>Uma peça, muitas histórias.</h2>
+            <p>{{produto.descricao}}</p>
+            <dl>
+                <div>
+                    <dt>ESTADO</dt>
+                    <dd>{{produto.estado}}</dd>
+                </div>
+                <div>
+                    <dt>TAMANHO</dt>
+                    <dd>{{produto.tamanho}}</dd>
+                </div>
+                <div>
+                    <dt>ESTILO</dt>
+                    <dd>{{produto.estilo}}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <p class="detalhe-envio">Frete calculado na sacola · Enviamos para todo o Brasil</p>
+    </section>
+</div>

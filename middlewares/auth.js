@@ -23,8 +23,10 @@ exports.exigirCliente = (req, res, next) => {
 };
 
 exports.exigirAdm = (req, res, next) => {
+    console.log('USUÁRIO NA SESSÃO:', req.session.usuario);
     if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
-        return res.status(403).render('404', { titulo: 'Acesso negado' });
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
     }
+
     next();
 };

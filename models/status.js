@@ -17,7 +17,7 @@ const Status = sequelize.define('Status', {
     },
     id_adm: {
         type: DataTypes.INTEGER,
-        allowNull: false
+        allowNull: true
     },
     data_status: {
         type: DataTypes.DATE,

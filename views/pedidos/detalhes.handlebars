@@ -1,0 +1,134 @@
+<section class="pagina-favoritos">
+
+    <!-- CABEÇALHO -->
+    <div class="cabecalho-favoritos">
+        <div>
+            <span class="etiqueta-topo">ACOMPANHAMENTO DE GARIMPO</span>
+
+            <h1 class="anton titulo-favoritos">
+                PEDIDO <span class="destaque-verde">#{{pedido.id_pedido}}.</span>
+            </h1>
+
+            <p class="subtitulo-favoritos">
+                Acompanhe cada etapa da sua compra.
+            </p>
+        </div>
+
+        <a href="/pedidos" class="link-voltar">
+            ← Voltar aos pedidos
+        </a>
+    </div>
+
+    <!-- INFORMAÇÕES DO PEDIDO -->
+    <article class="card-resumo">
+
+        <div class="item-sacola-topo">
+            <div>
+                <span class="etiqueta-topo">DATA DA COMPRA</span>
+                <p>{{formatarData pedido.data_pedi}}</p>
+            </div>
+
+            <div>
+                <span class="etiqueta-topo">TOTAL</span>
+                <strong>R$ {{formatarPreco pedido.total}}</strong>
+            </div>
+        </div>
+
+        <!-- PRODUTOS -->
+        <h2 class="anton">SEUS GARIMPOS</h2>
+
+        {{#each pedido.itens}}
+        <div class="mini-item">
+            {{#if this.produto.imagem}}
+            <img src="{{this.produto.imagem}}" alt="{{this.produto.nome}}">
+            {{else}}
+            <div class="mini-sem-foto"></div>
+            {{/if}}
+
+            <div>
+                <h4>{{this.produto.nome}}</h4>
+                <small>
+                    Tamanho {{this.produto.tamanho}}
+                    · Quantidade {{this.quantidade}}
+                </small>
+                <strong>
+                    R$ {{formatarPreco this.preco_uni}}
+                </strong>
+            </div>
+        </div>
+        {{/each}}
+
+        <!-- RASTREAMENTO -->
+        <div class="rastreamento-pedido">
+
+            <h2 class="anton">CAMINHO DO SEU PEDIDO.</h2>
+
+
+
+            <div class="linha-tempo">
+
+                {{#each pedido.etapas}}
+
+                <div class="etapa-tempo {{this.estado}}">
+
+                    <div class="marcador-tempo">
+                        <span>{{this.simbolo}}</span>
+                    </div>
+
+                    <div class="conteudo-tempo">
+
+                        <h3>{{this.nome}}</h3>
+
+                        {{#if this.data_status}}
+                        <small>{{formatarData this.data_status}}</small>
+                        {{else}}
+                        <small>{{this.descricao}}</small>
+                        {{/if}}
+
+                    </div>
+
+                </div>
+
+                {{/each}}
+
+            </div>
+
+
+
+        </div>
+
+        <!-- INFORMAÇÕES DE ENTREGA -->
+        <div class="informacoes-rastreio">
+
+            <h2 class="anton">INFORMAÇÕES DE ENVIO.</h2>
+
+            <p>
+                <strong>Transportadora:</strong>
+                {{#if pedido.transportadora}}
+                {{pedido.transportadora}}
+                {{else}}
+                Aguardando postagem
+                {{/if}}
+            </p>
+
+            <p>
+                <strong>Código de rastreio:</strong>
+                {{#if pedido.codigo_rastreio}}
+                {{pedido.codigo_rastreio}}
+                {{else}}
+                Ainda não disponível
+                {{/if}}
+            </p>
+
+            {{#if pedido.data_envio}}
+            <p>
+                <strong>Data de envio:</strong>
+                {{formatarData pedido.data_envio}}
+            </p>
+            {{/if}}
+
+        </div>
+
+    </article>
+
+</section>

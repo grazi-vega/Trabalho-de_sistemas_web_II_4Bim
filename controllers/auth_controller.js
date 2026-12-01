@@ -2,23 +2,38 @@ const bcrypt = require('bcryptjs');
 const { Cliente, Adm, Endereco } = require('../models');
 
 exports.telaLogin = (req, res) => {
-    res.render('auth/login', { titulo: 'Entrar' });
+    res.render('auth/login', { titulo: 'Entrar', layout: 'auth' });
 };
 
 exports.login = async (req, res) => {
     try {
         const { email, senha } = req.body;
 
+
         const adm = await Adm.findOne({ where: { email } });
+
         if (adm && await bcrypt.compare(senha, adm.senha)) {
+
             req.session.usuario = {
                 id: adm.id_adm,
                 nome: adm.nome,
                 email: adm.email,
                 tipo: 'adm'
             };
-            return res.redirect('/produtos');
+
+            return req.session.save((erro) => {
+
+                if (erro) {
+                    console.error('ERRO AO SALVAR SESSÃO:', erro);
+                    return res.status(500).send('Erro ao salvar sessão.');
+                }
+
+                console.log('SESSÃO SALVA:', req.session.usuario);
+
+                return res.redirect('/produtos');
+            });
         }
+
 
         const cliente = await Cliente.findOne({ where: { email } });
         if (cliente && await bcrypt.compare(senha, cliente.senha)) {
@@ -33,6 +48,7 @@ exports.login = async (req, res) => {
 
         res.render('auth/login', {
             titulo: 'Entrar',
+            layout: 'auth',
             erro: 'E-mail ou senha inválidos.'
         });
     } catch (erro) {
@@ -42,7 +58,7 @@ exports.login = async (req, res) => {
 };
 
 exports.telaCadastro = (req, res) => {
-    res.render('auth/cadastro', { titulo: 'Criar Conta' });
+    res.render('auth/cadastro', { titulo: 'Criar Conta', layout: 'auth' });
 };
 
 exports.cadastrar = async (req, res) => {
@@ -53,6 +69,7 @@ exports.cadastrar = async (req, res) => {
         if (existe) {
             return res.render('auth/cadastro', {
                 titulo: 'Criar Conta',
+                layout: 'auth',
                 erro: 'Este e-mail já está cadastrado.'
             });
         }
