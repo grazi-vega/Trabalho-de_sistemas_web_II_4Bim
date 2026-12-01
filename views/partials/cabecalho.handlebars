@@ -41,6 +41,12 @@
             <a href="/login">Entrar</a>
 
             {{/if}}
+            {{#if usuario}}
+            <a href="/pedidos">Pedidos</a>
+            {{/if}}
+            {{#if isAdm}}
+            <a href="/adm" class="link-adm">ADM</a>
+            {{/if}}
             <a href="/produtos/favoritos">❤ Favoritos (<span id="contador-header-favoritos">0</span>)</a>
             <a href="/carrinho">Sacola ({{qtdCarrinho}})</a>
         </div>

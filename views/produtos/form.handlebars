@@ -1,0 +1,81 @@
+<section class="painel-admin">
+    <div class="admin-cabecalho">
+        <div>
+            <span class="admin-etiqueta">{{#if editando}}EDITAR PRODUTO{{else}}NOVO GARIMPO{{/if}}</span>
+            <h1 class="anton">{{#if editando}}Editar produto{{else}}Cadastrar produto{{/if}}</h1>
+        </div>
+        <a href="/adm" class="admin-voltar">← Voltar ao painel</a>
+    </div>
+
+    <form action="{{#if editando}}/produtos/{{produto.id_pro}}/editar{{else}}/produtos{{/if}}"
+        method="POST" class="admin-form-produto">
+        <div class="admin-form-grid">
+            <label>
+                <span>Nome do produto</span>
+                <input type="text" name="nome" value="{{produto.nome}}" required>
+            </label>
+
+            <label>
+                <span>Categoria</span>
+                <select name="id_categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    {{#each categorias}}
+                    <option value="{{this.id_categoria}}" {{#if ../produto}} {{#if (eq this.id_categoria ../produto.id_categoria)}}selected{{/if}} {{/if}}>
+                        {{this.nome}}
+                    </option>
+                    {{/each}}
+                </select>
+            </label>
+
+            <label>
+                <span>Estilo</span>
+                <select name="estilo">
+                    <option value="">Selecione um estilo</option>
+                    <option value="Gótico" {{#if produto}}{{#if (eq produto.estilo "Gótico")}}selected{{/if}}{{/if}}>Gótico</option>
+                    <option value="Y2K" {{#if produto}}{{#if (eq produto.estilo "Y2K")}}selected{{/if}}{{/if}}>Y2K</option>
+                    <option value="Vintage" {{#if produto}}{{#if (eq produto.estilo "Vintage")}}selected{{/if}}{{/if}}>Vintage</option>
+                </select>
+            </label>
+
+            <label>
+                <span>Tamanho</span>
+                <input type="text" name="tamanho" value="{{produto.tamanho}}" placeholder="P, M, G ou Único" required>
+            </label>
+
+            <label>
+                <span>Preço</span>
+                <input type="number" name="preco" value="{{produto.preco}}" min="0" step="0.01" required>
+            </label>
+
+            <label>
+                <span>Quantidade em estoque</span>
+                <input type="number" name="quantidade" value="{{produto.quantidade}}" min="0" step="1" required>
+            </label>
+
+            <label>
+                <span>Estado da peça</span>
+                <select name="estado" required>
+                    <option value="">Selecione o estado</option>
+                    <option value="Novo" {{#if produto}}{{#if (eq produto.estado "Novo")}}selected{{/if}}{{/if}}>Novo</option>
+                    <option value="Usado" {{#if produto}}{{#if (eq produto.estado "Usado")}}selected{{/if}}{{/if}}>Usado</option>
+                    <option value="Ótimo estado" {{#if produto}}{{#if (eq produto.estado "Ótimo estado")}}selected{{/if}}{{/if}}>Ótimo estado</option>
+                </select>
+            </label>
+
+            <label>
+                <span>Foto do produto</span>
+                <input type="text" name="imagem" value="{{produto.imagem}}"
+                    placeholder="/img/produtos_img/nome-da-foto.jpg">
+            </label>
+
+            <label class="admin-form-descricao">
+                <span>Descrição</span>
+                <textarea name="descricao" rows="5" required>{{produto.descricao}}</textarea>
+            </label>
+        </div>
+
+        <button type="submit" class="admin-form-submit">
+            {{#if editando}}Salvar alterações{{else}}Cadastrar produto{{/if}} ↗
+        </button>
+    </form>
+</section>

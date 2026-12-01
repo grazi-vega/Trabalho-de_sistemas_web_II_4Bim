@@ -6,13 +6,24 @@
             <span class="etiqueta-topo">ACOMPANHAMENTO DE GARIMPO</span>
 
             <h1 class="anton titulo-favoritos">
-                PEDIDO <span class="destaque-verde">#{{pedido.id_pedido}}.</span>
+                PEDIDO <span class="destaque-verde">#{{pedido.numeroPedidoExibido}}.</span>
             </h1>
 
             <p class="subtitulo-favoritos">
                 Acompanhe cada etapa da sua compra.
             </p>
         </div>
+
+        {{#if pedido.podeCancelar}}
+        <form action="/pedidos/{{pedido.id_pedido}}/cancelar" method="POST"
+            style="margin-top: 20px;"
+            onsubmit="return confirm('Deseja cancelar este pedido? Os itens voltarão para a loja.');">
+            <button type="submit" class="btn-preto-pequeno"
+                style="width: 100%; padding: 13px 20px; background: #9e2f2f;">
+                Cancelar pedido
+            </button>
+        </form>
+        {{/if}}
 
         <a href="/pedidos" class="link-voltar">
             ← Voltar aos pedidos

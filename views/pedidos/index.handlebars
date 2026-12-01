@@ -21,102 +21,36 @@
         <a href="/produtos" class="link-voltar">← Continuar garimpando</a>
     </div>
 
-    {{#each pedidos}}
-    <article class="card-resumo" style="margin-bottom: 28px;">
-        <div class="item-sacola-topo"
-            style="border-bottom: 1px solid #d8d2c5; padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+    {{#if isAdm}}
+    {{#each pedidosPorUsuario}}
+    <section class="grupo-pedidos-usuario">
+        <div class="grupo-pedidos-cabecalho">
             <div>
-                <h2 class="anton" style="margin-bottom: 4px;">PEDIDO #{{this.id_pedido}}</h2>
-                <p class="item-sacola-meta">
-                    Data: {{formatarData this.data_pedi}}
-                    {{#if ../isAdm}} · Cliente: <strong>{{this.cliente.nome}}</strong> ({{this.cliente.email}}){{/if}}
-                </p>
+                <span class="etiqueta-topo">CLIENTE</span>
+                <h2 class="anton">{{this.cliente.nome}}</h2>
             </div>
-            <div style="text-align: right;">
-                <span class="etiqueta-topo" style="margin-bottom: 4px;">TOTAL DO PEDIDO</span>
-                <strong style="font-size: 22px;">R$ {{formatarPreco this.total}}</strong>
+            <div>
+                <span class="etiqueta-topo">E-MAIL</span>
+                <p>{{this.cliente.email}}</p>
             </div>
         </div>
 
-        <!-- ITENS DO PEDIDO -->
-        <div style="margin-bottom: 20px;">
-            {{#each this.itens}}
-            <div class="mini-item" style="align-items: center;">
-                {{#if this.produto.imagem}}
-                <img src="{{this.produto.imagem}}" alt="{{this.produto.nome}}">
-                {{else}}
-                <div class="mini-sem-foto"></div>
-                {{/if}}
-                <div>
-                    <h4>{{this.produto.nome}}</h4>
-                    <small>Tam. {{this.produto.tamanho}} · Qtd. {{this.quantidade}}</small>
-                    <strong>R$ {{formatarPreco this.preco_uni}}</strong>
-                </div>
-            </div>
-            {{/each}}
-        </div>
-
-        <!-- INFORMAÇÕES DE ENVIO E RASTREIO -->
-        <div
-            style="background: #e7e2d6; padding: 14px 16px; margin-bottom: 18px; font-family: Arial, sans-serif; font-size: 12px;">
-            <p style="margin-bottom: 6px;">
-                <strong>Transportadora:</strong> {{#if this.transportadora}}{{this.transportadora}}{{else}}Aguardando
-                postagem{{/if}}
-                {{#if this.codigo_rastreio}} · <strong>Rastreio:</strong> {{this.codigo_rastreio}}{{/if}}
-                {{#if this.data_envio}} · <strong>Enviado em:</strong> {{formatarData this.data_envio}}{{/if}}
-            </p>
-
-            {{#if this.historico.length}}
-            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #d0c9ba;">
-                <strong>Histórico de Status:</strong>
-                <ul style="list-style: none; margin-top: 6px;">
-                    {{#each this.historico}}
-                    <li style="margin-bottom: 4px;">• {{formatarData this.data_status}} — <strong>{{this.nome}}</strong>
-                    </li>
-                    {{/each}}
-                </ul>
-            </div>
-            {{else}}
-            <p style="color: #666;">Status atual: <strong>Pedido realizado</strong></p>
-            {{/if}}
-
-            <a href="/pedidos/{{this.id_pedido}}" class="btn-preto-pequeno">
-                Acompanhar pedido ↗
-            </a>
-        </div>
-
-        <!-- PAINEL DO ADMINISTRADOR PARA ATUALIZAR STATUS/ENVIO -->
-        {{#if ../isAdm}}
-        <form action="/pedidos/{{this.id_pedido}}/atualizar" method="POST"
-            style="border-top: 1px solid #d8d2c5; padding-top: 18px;">
-            <div class="grid-form-2" style="margin-bottom: 14px;">
-                <div class="campo-checkout">
-                    <label>NOVO STATUS</label>
-                    <select name="nome_status">
-                        <option value="">Não alterar status</option>
-                        <option value="Pagamento aprovado">Pagamento aprovado</option>
-                        <option value="Preparando para envio">Preparando para envio</option>
-                        <option value="Pedido enviado">Pedido enviado</option>
-                        <option value="Em trânsito">Em trânsito</option>
-                        <option value="Pedido entregue">Pedido entregue</option>
-                        <option value="Pedido cancelado">Pedido cancelado</option>
-                    </select>
-                </div>
-                <div class="campo-checkout">
-                    <label>TRANSPORTADORA</label>
-                    <input type="text" name="transportadora" value="{{this.transportadora}}"
-                        placeholder="Ex: Correios, Jadlog">
-                </div>
-                <div class="campo-checkout">
-                    <label>CÓDIGO DE RASTREIO</label>
-                    <input type="text" name="codigo_rastreio" value="{{this.codigo_rastreio}}"
-                        placeholder="Ex: BR123456789BR">
-                </div>
-            </div>
-            <button type="submit" class="btn-preto-pequeno" style="padding: 12px 20px;">Atualizar Pedido ↗</button>
-        </form>
-        {{/if}}
-    </article>
+        {{#each this.pedidos}}
+        {{> pedido_card}}
+        {{/each}}
+    </section>
+    {{else}}
+    <div class="favoritos-vazio">
+        <h2 class="anton">NENHUM PEDIDO ENCONTRADO.</h2>
+        <p>Nenhum cliente realizou pedidos no brechó.</p>
+        <a href="/produtos" class="btn-preto-seta" style="display: inline-block; width: auto; margin-top: 20px;">
+            Voltar ao brechó
+        </a>
+    </div>
+    {{/each}}
+    {{else}}
+    {{#each pedidos}}
+    {{> pedido_card}}
     {{else}}
     <div class="favoritos-vazio">
         <h2 class="anton">NENHUM PEDIDO ENCONTRADO.</h2>
@@ -126,4 +60,5 @@
         </a>
     </div>
     {{/each}}
+    {{/if}}
 </section>

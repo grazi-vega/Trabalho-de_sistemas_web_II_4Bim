@@ -6,6 +6,9 @@ exports.listar = async (req, res) => {
 };
 
 exports.criar = async (req, res) => {
+    if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
+    }
     try {
         if (req.body.nome?.trim()) {
             await Categoria.create({ nome: req.body.nome.trim() });
@@ -18,6 +21,9 @@ exports.criar = async (req, res) => {
 };
 
 exports.excluir = async (req, res) => {
+    if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
+    }
     try {
         await Categoria.destroy({ where: { id_categoria: req.params.id } });
         res.redirect('/categorias');

@@ -12,6 +12,7 @@ const rotasProdutos = require('./routes/produtos_router');
 const rotasCategorias = require('./routes/categorias_router');
 const rotasPedidos = require('./routes/pedidos_router');
 const rotasCliente = require('./routes/cliente_router');
+const rotasAdm = require('./routes/adm_router');
 
 const app = express();
 const PORTA = 3001;
@@ -45,6 +46,7 @@ app.use('/produtos', rotasProdutos);
 app.use('/categorias', rotasCategorias);
 app.use('/', rotasPedidos);
 app.use('/perfil', rotasCliente);
+app.use('/adm', rotasAdm);
 
 // 4. Página não encontrada
 app.use((req, res) => {

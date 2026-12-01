@@ -7,6 +7,55 @@
 
 <!-- BANNER DO ESTILO -->
 <section class="banner-estilo estilo-{{slug}}">
+    {{#if (eq slug "gotico")}}
+    <div class="editorial-gotico">
+        <div class="editorial-gotico-texto">
+            <h1 class="anton">O lado escuro<br>do seu estilo.</h1>
+            <p class="editorial-gotico-fita">renda, drama & peças eternas</p>
+        </div>
+
+        <div class="editorial-gotico-colagem">
+            <span class="editorial-gotico-estrela" aria-hidden="true">✦</span>
+            <div class="editorial-gotico-polaroid">
+                <img src="/img/categorias/Editorial gotico.png"
+                    alt="Peça do universo Gótico">
+            </div>
+            <span class="editorial-gotico-selo">FEITO PARA<br>NÃO SER IGUAL.</span>
+        </div>
+    </div>
+    {{else if (eq slug "y2k")}}
+    <div class="editorial-y2k">
+        <div class="editorial-y2k-texto">
+            <h1 class="anton">2000 &<br>poucos.</h1>
+            <p class="editorial-y2k-fita">seu eu dos anos 2000 ligou ♡</p>
+        </div>
+
+        <div class="editorial-y2k-colagem">
+            <span class="editorial-y2k-estrela" aria-hidden="true">✦</span>
+            <div class="editorial-y2k-polaroid">
+                <img src="/img/categorias/Editorial Y2K.png"
+                    alt="Peça do universo Y2K">
+            </div>
+            <span class="editorial-y2k-selo">FEITO PARA<br>NÃO SER IGUAL.</span>
+        </div>
+    </div>
+    {{else if (eq slug "vintage")}}
+    <div class="editorial-vintage">
+        <div class="editorial-vintage-texto">
+            <h1 class="anton">O tempo só<br>fez melhorar.</h1>
+            <p class="editorial-vintage-fita">um achado de outras décadas</p>
+        </div>
+
+        <div class="editorial-vintage-colagem">
+            <span class="editorial-vintage-estrela" aria-hidden="true">✦</span>
+            <div class="editorial-vintage-polaroid">
+                <img src="/img/categorias/Editorial vintage.png"
+                    alt="Peça do universo Vintage">
+            </div>
+            <span class="editorial-vintage-selo">FEITO PARA<br>NÃO SER IGUAL.</span>
+        </div>
+    </div>
+    {{else}}
     <div class="banner-estilo-conteudo">
         <span>EXPLORE SEU UNIVERSO</span>
 
@@ -18,6 +67,7 @@
     <div class="banner-estilo-imagem">
         <img src="{{imagemEstilo}}" alt="Moda {{estilo}}">
     </div>
+    {{/if}}
 </section>
 
 <!-- LISTAGEM DE PRODUTOS -->
@@ -42,6 +92,9 @@
                 {{/if}}
 
                 <span class="selo-produto">PEÇA ÚNICA</span>
+                {{#unless this.quantidade}}
+                <span class="selo-indisponivel">INDISPONÍVEL</span>
+                {{/unless}}
 
 
                 <button type="button" class="icone-favorito" 
@@ -71,12 +124,15 @@
                 <span class="produto-tamanho">
                     Tamanho: {{this.tamanho}}
                 </span>
+                <span class="produto-estoque">
+                    {{#if this.quantidade}}{{this.quantidade}} {{#if (eq this.quantidade 1)}}unidade disponível{{else}}unidades disponíveis{{/if}}{{else}}Indisponível{{/if}}
+                </span>
 
                 <div class="produto-rodape">
                     <strong>R$ {{this.preco}}</strong>
 
                     <a href="/produtos/{{this.id_pro}}">
-                        VER PEÇA →
+                        {{#if this.quantidade}}VER PEÇA →{{else}}VER DETALHES →{{/if}}
                     </a>
                 </div>
             </div>

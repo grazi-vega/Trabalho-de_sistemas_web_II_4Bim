@@ -2,23 +2,41 @@ const bcrypt = require('bcryptjs');
 const { Cliente, Adm, Endereco } = require('../models');
 
 exports.telaLogin = (req, res) => {
-    res.render('auth/login', { titulo: 'Entrar', layout: 'auth' });
+    res.render('auth/login', {
+        titulo: 'Entrar',
+        layout: 'auth',
+        returnTo: req.query.returnTo || ''
+    });
 };
 
 exports.login = async (req, res) => {
     try {
-        const { email, senha } = req.body;
+        const { email, senha, returnTo } = req.body;
+        const destinoSeguro = typeof returnTo === 'string'
+            && returnTo.startsWith('/')
+            && !returnTo.startsWith('//')
+            ? returnTo
+            : '/produtos';
 
 
         const adm = await Adm.findOne({ where: { email } });
 
         if (adm && await bcrypt.compare(senha, adm.senha)) {
+            let clienteAdm = await Cliente.findOne({ where: { email: adm.email } });
+            if (!clienteAdm) {
+                clienteAdm = await Cliente.create({
+                    nome: adm.nome,
+                    email: adm.email,
+                    senha: adm.senha
+                });
+            }
 
             req.session.usuario = {
                 id: adm.id_adm,
                 nome: adm.nome,
                 email: adm.email,
-                tipo: 'adm'
+                tipo: 'adm',
+                clienteId: clienteAdm.id_cliente
             };
 
             return req.session.save((erro) => {
@@ -43,13 +61,14 @@ exports.login = async (req, res) => {
                 email: cliente.email,
                 tipo: 'cliente'
             };
-            return res.redirect('/produtos');
+            return res.redirect(destinoSeguro);
         }
 
         res.render('auth/login', {
             titulo: 'Entrar',
             layout: 'auth',
-            erro: 'E-mail ou senha inválidos.'
+            erro: 'E-mail ou senha inválidos.',
+            returnTo
         });
     } catch (erro) {
         console.error(erro);
@@ -58,19 +77,29 @@ exports.login = async (req, res) => {
 };
 
 exports.telaCadastro = (req, res) => {
-    res.render('auth/cadastro', { titulo: 'Criar Conta', layout: 'auth' });
+    res.render('auth/cadastro', {
+        titulo: 'Criar Conta',
+        layout: 'auth',
+        returnTo: req.query.returnTo || ''
+    });
 };
 
 exports.cadastrar = async (req, res) => {
     try {
-        const { nome, email, senha, cep, rua, numero, comple, cidade, estado } = req.body;
+        const { nome, email, senha, cep, rua, numero, comple, cidade, estado, returnTo } = req.body;
+        const destinoSeguro = typeof returnTo === 'string'
+            && returnTo.startsWith('/')
+            && !returnTo.startsWith('//')
+            ? returnTo
+            : '/produtos';
 
         const existe = await Cliente.findOne({ where: { email } });
         if (existe) {
             return res.render('auth/cadastro', {
                 titulo: 'Criar Conta',
                 layout: 'auth',
-                erro: 'Este e-mail já está cadastrado.'
+                erro: 'Este e-mail já está cadastrado.',
+                returnTo
             });
         }
 
@@ -96,7 +125,7 @@ exports.cadastrar = async (req, res) => {
             tipo: 'cliente'
         };
 
-        res.redirect('/produtos');
+        res.redirect(destinoSeguro);
     } catch (erro) {
         console.error(erro);
         res.status(500).send('Erro ao cadastrar cliente.');

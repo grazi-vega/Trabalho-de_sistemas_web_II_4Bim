@@ -6,9 +6,35 @@ exports.listar = async (req, res) => {
         const filtro = {};
 
         if (req.query.busca) {
-            filtro.nome = {
-                [Op.like]: `%${req.query.busca}%`
+            const termoOriginal = String(req.query.busca).trim();
+            const termosAlternativos = {
+                acessorios: 'acessórios',
+                gotico: 'gótico',
+                vintage: 'vintage',
+                y2k: 'y2k',
+                calca: 'calça',
+                calcas: 'calças',
+                vestido: 'vestido',
+                jaqueta: 'jaqueta',
+                saia: 'saia',
+                camiseta: 'camiseta',
+                camisas: 'camisa'
             };
+            const termoNormalizado = termoOriginal.toLowerCase();
+            const termosBusca = [
+                termoOriginal,
+                termosAlternativos[termoNormalizado]
+            ].filter((termo, indice, lista) =>
+                termo && lista.findIndex(item => item.toLowerCase() === termo.toLowerCase()) === indice
+            );
+
+            filtro[Op.or] = termosBusca.flatMap(termo => [
+                { nome: { [Op.like]: `%${termo}%` } },
+                { descricao: { [Op.like]: `%${termo}%` } },
+                { estilo: { [Op.like]: `%${termo}%` } },
+                { tamanho: { [Op.like]: `%${termo}%` } },
+                { '$categoria.nome$': { [Op.like]: `%${termo}%` } }
+            ]);
         }
 
         if (req.query.categoria) {
@@ -106,13 +132,19 @@ exports.detalhe = async (req, res) => {
 };
 
 exports.telaNovo = async (req, res) => {
+    if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
+    }
     const categorias = await Categoria.findAll({ order: [['nome', 'ASC']], raw: true });
     res.render('produtos/form', { titulo: 'Novo Produto', categorias });
 };
 
 exports.criar = async (req, res) => {
+    if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
+    }
     try {
-        const { nome, descricao, id_categoria, tamanho, preco, quantidade, estado, imagem } = req.body;
+        const { nome, descricao, id_categoria, tamanho, preco, quantidade, estado, imagem, estilo } = req.body;
         await Produto.create({
             nome,
             descricao,
@@ -122,7 +154,8 @@ exports.criar = async (req, res) => {
             preco,
             quantidade,
             estado,
-            imagem
+            imagem: imagem || null,
+            estilo: estilo || null
         });
         res.redirect('/produtos');
     } catch (erro) {
@@ -132,6 +165,9 @@ exports.criar = async (req, res) => {
 };
 
 exports.telaEditar = async (req, res) => {
+    if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
+    }
     try {
         const produto = await Produto.findByPk(req.params.id, { raw: true });
         if (!produto) return res.status(404).render('404', { titulo: 'Produto não encontrado' });
@@ -150,10 +186,13 @@ exports.telaEditar = async (req, res) => {
 };
 
 exports.editar = async (req, res) => {
+    if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
+    }
     try {
-        const { nome, descricao, id_categoria, tamanho, preco, quantidade, estado, imagem } = req.body;
+        const { nome, descricao, id_categoria, tamanho, preco, quantidade, estado, imagem, estilo } = req.body;
         await Produto.update(
-            { nome, descricao, id_categoria, tamanho, preco, quantidade, estado, imagem },
+            { nome, descricao, id_categoria, tamanho, preco, quantidade, estado, imagem: imagem || null, estilo: estilo || null },
             { where: { id_pro: req.params.id } }
         );
         res.redirect('/produtos');
@@ -164,6 +203,9 @@ exports.editar = async (req, res) => {
 };
 
 exports.excluir = async (req, res) => {
+    if (!req.session.usuario || req.session.usuario.tipo !== 'adm') {
+        return res.status(403).send('Acesso negado: somente administradores podem realizar esta ação.');
+    }
     try {
         await Produto.destroy({ where: { id_pro: req.params.id } });
         res.redirect('/produtos');

@@ -121,6 +121,9 @@
                 {{/if}}
 
                 <span class="selo-produto">PEÇA ÚNICA</span>
+                {{#unless this.quantidade}}
+                <span class="selo-indisponivel">INDISPONÍVEL</span>
+                {{/unless}}
 
                 <button type="button"
                     class="icone-favorito"
@@ -151,6 +154,9 @@
                 <span class="produto-tamanho">
                     Tamanho: {{this.tamanho}}
                 </span>
+                <span class="produto-estoque">
+                    {{#if this.quantidade}}{{this.quantidade}} {{#if (eq this.quantidade 1)}}unidade disponível{{else}}unidades disponíveis{{/if}}{{else}}Indisponível{{/if}}
+                </span>
 
                 <div class="produto-rodape">
 
@@ -159,7 +165,7 @@
                     </strong>
 
                     <a href="/produtos/{{this.id_pro}}">
-                        VER PEÇA →
+                        {{#if this.quantidade}}VER PEÇA →{{else}}VER DETALHES →{{/if}}
                     </a>
 
                 </div>

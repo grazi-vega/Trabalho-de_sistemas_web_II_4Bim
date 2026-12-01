@@ -189,11 +189,11 @@ USE brecho;
 -- ==================================================
 
 INSERT INTO cliente (nome, email, senha) VALUES
-('Ana Carolina', 'ana@gmail.com', '123456'),
-('João Pedro', 'joao@gmail.com', '123456'),
-('Mariana Silva', 'mariana@gmail.com', '123456'),
-('Lucas Oliveira', 'lucas@gmail.com', '123456'),
-('Beatriz Santos', 'beatriz@gmail.com', '123456');
+('Ana Carolina', 'ana@gmail.com', '$2a$10$CDYOUb9IDFASEWc0q9OZPuLbZfY8muTObCCqdSwwQ7DAHNvkCvjGC'),
+('João Pedro', 'joao@gmail.com', '$2a$10$CDYOUb9IDFASEWc0q9OZPuLbZfY8muTObCCqdSwwQ7DAHNvkCvjGC'),
+('Mariana Silva', 'mariana@gmail.com', '$2a$10$CDYOUb9IDFASEWc0q9OZPuLbZfY8muTObCCqdSwwQ7DAHNvkCvjGC'),
+('Lucas Oliveira', 'lucas@gmail.com', '$2a$10$CDYOUb9IDFASEWc0q9OZPuLbZfY8muTObCCqdSwwQ7DAHNvkCvjGC'),
+('Beatriz Santos', 'beatriz@gmail.com', '$2a$10$CDYOUb9IDFASEWc0q9OZPuLbZfY8muTObCCqdSwwQ7DAHNvkCvjGC');
 
 -- ==================================================
 -- 2. ENDERECOS
@@ -212,8 +212,8 @@ INSERT INTO endereco
 -- ==================================================
 
 INSERT INTO adm (nome, email, senha) VALUES
-('Administrador Principal', 'admin@brecho.com', '123456'),
-('Carlos Mendes', 'carlos@brecho.com', '123456');
+('Administrador Principal', 'admin@brecho.com', '$2a$10$CDYOUb9IDFASEWc0q9OZPuLbZfY8muTObCCqdSwwQ7DAHNvkCvjGC'),
+('Carlos Mendes', 'carlos@brecho.com', '$2a$10$CDYOUb9IDFASEWc0q9OZPuLbZfY8muTObCCqdSwwQ7DAHNvkCvjGC');
 
 -- ==================================================
 -- 4. CATEGORIAS

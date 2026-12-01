@@ -26,6 +26,9 @@
         <div class="auth-divisor"><span>ENTRE COM SEU E-MAIL</span></div>
 
         <form action="/login" method="POST" class="auth-form">
+            {{#if returnTo}}
+            <input type="hidden" name="returnTo" value="{{returnTo}}">
+            {{/if}}
             <label for="email">E-mail</label>
             <input id="email" name="email" type="email" placeholder="voce@exemplo.com"
                 autocomplete="email" required>
@@ -37,6 +40,12 @@
             <button type="submit">Entrar e garimpar ↗</button>
         </form>
 
-        <p class="auth-troca">Ainda não tem uma conta? <a href="/cadastro">Criar minha conta</a></p>
+        <p class="auth-troca">Ainda não tem uma conta?
+            {{#if returnTo}}
+            <a href="/cadastro?returnTo={{returnTo}}">Criar minha conta</a>
+            {{else}}
+            <a href="/cadastro">Criar minha conta</a>
+            {{/if}}
+        </p>
     </section>
 </section>

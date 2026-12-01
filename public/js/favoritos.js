@@ -1,15 +1,28 @@
-const CHAVE_FAVORITOS = 'retalho_favoritos';
+const PREFIXO_FAVORITOS = 'retalho_favoritos';
+
+function chaveFavoritos() {
+    if (document.body.dataset.cliente !== 'true') return null;
+
+    const usuarioId = document.body.dataset.usuarioId;
+    return usuarioId ? `${PREFIXO_FAVORITOS}:${usuarioId}` : null;
+}
 
 function obterFavoritos() {
+    const chave = chaveFavoritos();
+    if (!chave) return [];
+
     try {
-        return JSON.parse(localStorage.getItem(CHAVE_FAVORITOS)) || [];
+        return JSON.parse(localStorage.getItem(chave)) || [];
     } catch {
         return [];
     }
 }
 
 function salvarFavoritos(lista) {
-    localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(lista));
+    const chave = chaveFavoritos();
+    if (chave) {
+        localStorage.setItem(chave, JSON.stringify(lista));
+    }
 }
 
 // Atualiza o contador no cabeçalho e no subtítulo da página de favoritos
@@ -112,6 +125,12 @@ document.addEventListener('click', (evento) => {
     const botao = evento.target.closest('.icone-favorito');
     if (!botao) return;
 
+    if (document.body.dataset.cliente !== 'true') {
+        const destino = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.href = `/login?returnTo=${destino}`;
+        return;
+    }
+
     const id = String(botao.dataset.id);
     let favoritos = obterFavoritos();
     const index = favoritos.findIndex(item => String(item.id) === id);
@@ -140,6 +159,8 @@ document.addEventListener('click', (evento) => {
 
 // Inicializa ao carregar a página
 document.addEventListener('DOMContentLoaded', () => {
+    // Remove a chave antiga compartilhada por todas as contas.
+    localStorage.removeItem(PREFIXO_FAVORITOS);
     sincronizarBotoesFavoritos();
     atualizarContadoresFavoritos();
     renderizarTelaFavoritos();

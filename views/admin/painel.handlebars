@@ -1,0 +1,31 @@
+<section class="painel-admin">
+    <div class="admin-cabecalho">
+        <div>
+            <span class="admin-etiqueta">ÁREA ADMINISTRATIVA</span>
+            <h1 class="anton">Painel do Retalho</h1>
+        </div>
+        <p>Olá, {{usuario.nome}}.</p>
+    </div>
+
+    <div class="admin-galeria">
+        <article class="admin-card admin-card-produto">
+            <span class="admin-card-numero">01</span>
+            <div>
+                <span>CATÁLOGO</span>
+                <h2>Cadastrar produto</h2>
+                <p>Adicione nome, categoria, estilo, tamanho, preço, estoque, estado, descrição e foto.</p>
+                <a href="/produtos/novo">Novo produto ↗</a>
+            </div>
+        </article>
+
+        <article class="admin-card admin-card-pedido">
+            <span class="admin-card-numero">02</span>
+            <div>
+                <span>PEDIDOS</span>
+                <h2>Atualizar pedidos</h2>
+                <p>Gerencie status, transportadora e código de rastreio dos pedidos realizados.</p>
+                <a href="/pedidos">Ver pedidos ↗</a>
+            </div>
+        </article>
+    </div>
+</section>

@@ -24,6 +24,9 @@
         {{/if}}
 
         <form action="/cadastro" method="POST" class="auth-form">
+            {{#if returnTo}}
+            <input type="hidden" name="returnTo" value="{{returnTo}}">
+            {{/if}}
             <label for="nome">Nome</label>
             <input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?"
                 autocomplete="name" required>
@@ -39,6 +42,12 @@
             <button type="submit">Criar minha conta ↗</button>
         </form>
 
-        <p class="auth-troca">Já tem uma conta? <a href="/login">Entrar</a></p>
+        <p class="auth-troca">Já tem uma conta?
+            {{#if returnTo}}
+            <a href="/login?returnTo={{returnTo}}">Entrar</a>
+            {{else}}
+            <a href="/login">Entrar</a>
+            {{/if}}
+        </p>
     </section>
 </section>
